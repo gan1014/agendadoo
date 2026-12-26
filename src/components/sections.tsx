@@ -4,12 +4,19 @@ import { ArrowUpRight, ArrowRight, MessageCircle } from "lucide-react";
 import {
   navigation,
   services,
+  site,
   processSteps,
   whatsappUrl,
 } from "@/lib/site";
 
+import {
+  ADDITIONAL_CHARGES_POLICY,
+  THIRD_PARTY_CHARGES_POLICY,
+} from "@/lib/booking-catalog";
+
 import { Logo, Reveal } from "@/components/interactive";
 import { ServiceArtwork } from "@/components/artwork";
+import { ScrollText } from "@/components/scroll-text";
 
 export function CTA({
   label = "Let's build something",
@@ -53,6 +60,7 @@ export function ServiceCards() {
             <ServiceArtwork index={index} />
 
             <div className="service-copy">
+              <span className="service-price-pill">{service.priceLabel}</span>
               <h3>{service.title}</h3>
               <p>{service.description}</p>
             </div>
@@ -63,15 +71,34 @@ export function ServiceCards() {
   );
 }
 
+export function AdditionalChargesPolicy({
+  compact = false,
+}: {
+  compact?: boolean;
+}) {
+  return (
+    <aside
+      className={compact ? "policy-box policy-box-compact" : "policy-box"}
+      aria-label="Additional requirements and charges policy"
+    >
+      <span className="eyebrow">ADDITIONAL REQUIREMENTS &amp; CHARGES</span>
+      <p>{ADDITIONAL_CHARGES_POLICY}</p>
+      <p className="policy-third-party">{THIRD_PARTY_CHARGES_POLICY}</p>
+      <p className="policy-contact">
+        Questions about custom requirements? Email us at{" "}
+        <a href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+    </aside>
+  );
+}
+
 export function ProcessSection() {
   return (
     <section className="section process-section" id="process">
       <div className="section-heading">
         <div>
           <span className="eyebrow">HOW WE WORK</span>
-          <h2>
-            From idea<br />to launch.
-          </h2>
+          <ScrollText tone="light" lines={["From idea", "to launch."]} />
         </div>
 
         <Link href="/process" className="text-link">
@@ -104,11 +131,7 @@ export function ClosingCTA() {
       <Reveal>
         <span className="eyebrow">HAVE A PROJECT IN MIND?</span>
 
-        <h2>
-          Let&apos;s build
-          <br />
-          what&apos;s next<span>.</span>
-        </h2>
+        <ScrollText tone="light" lines={["Let's build", "what's next."]} />
 
         <p>Tell us what you want to achieve.</p>
 
@@ -173,6 +196,7 @@ export function Footer() {
         <div>
           <h3>Connect</h3>
           <Link href="/contact">Contact us</Link>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
 
           {whatsapp && (
             <a href={whatsapp} target="_blank" rel="noreferrer">

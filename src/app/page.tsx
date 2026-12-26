@@ -16,6 +16,8 @@ import {
   ScrollControl,
 } from "@/components/interactive";
 
+import { ScrollText } from "@/components/scroll-text";
+
 import {
   CTA,
   ServiceCards,
@@ -46,7 +48,7 @@ export default function HomePage() {
           </h1>
 
           <p>
-            Websites, automation and digital marketing that turn
+            Websites, social media, AI automation and portfolio websites that turn
             attention into enquiries.
           </p>
 
@@ -86,16 +88,14 @@ export default function HomePage() {
         <Reveal>
           <span className="eyebrow">WHAT WE DO</span>
 
-          <h2>
-            Less busywork.
-            <br />
-            More business.
-          </h2>
+          <ScrollText lines={["Less busywork.", "More business."]} />
 
-          <p>
-            We build websites that attract customers, automate
-            everyday tasks and help your brand reach the right people.
-          </p>
+          <ScrollText
+            as="p"
+            lines={[
+              "We build websites that attract customers, automate everyday tasks and help your brand reach the right people.",
+            ]}
+          />
 
           <CTA label="Meet Agendado" href="/about" dark />
         </Reveal>
@@ -111,7 +111,7 @@ export default function HomePage() {
 
           <span className="intro-tag tag-1">Websites</span>
           <span className="intro-tag tag-2">Automation</span>
-          <span className="intro-tag tag-3">Marketing</span>
+          <span className="intro-tag tag-3">Social Media</span>
         </div>
       </section>
 
@@ -120,11 +120,7 @@ export default function HomePage() {
           <Reveal>
             <span className="eyebrow">OUR SERVICES / 01 — 04</span>
 
-            <h2>
-              Four ways
-              <br />
-              to grow.
-            </h2>
+            <ScrollText lines={["Four ways", "to grow."]} />
           </Reveal>
 
           <Link href="/services" className="text-link">
@@ -139,11 +135,10 @@ export default function HomePage() {
         <Reveal>
           <span className="eyebrow">FIND YOUR SOLUTION</span>
 
-          <h2>
-            What&apos;s slowing
-            <br />
-            you down?
-          </h2>
+          <ScrollText
+            tone="light"
+            lines={["What's slowing", "you down?"]}
+          />
         </Reveal>
 
         <ProblemSelector />
@@ -154,11 +149,10 @@ export default function HomePage() {
           <div>
             <span className="eyebrow">THE STUDIO IN ACTION</span>
 
-            <h2>
-              Explore
-              <br />
-              our work.
-            </h2>
+            <ScrollText
+              tone="light"
+              lines={["Explore", "our work."]}
+            />
           </div>
 
           <Link href="/work" className="text-link">
@@ -173,11 +167,7 @@ export default function HomePage() {
         <Reveal>
           <span className="eyebrow">WHY AGENDADO</span>
 
-          <h2>
-            Built around
-            <br />
-            your business.
-          </h2>
+          <ScrollText lines={["Built around", "your business."]} />
         </Reveal>
 
         <div className="why-grid">
@@ -231,7 +221,7 @@ export default function HomePage() {
       <section className="section estimate-section">
         <div>
           <span className="eyebrow">PROJECT ENQUIRIES</span>
-          <h2>Start with what you need.</h2>
+          <ScrollText lines={["Start with what you need."]} />
 
           <p>
             Choose a single service or combine several into one project.

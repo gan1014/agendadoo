@@ -4,6 +4,7 @@ import { Manrope, Space_Grotesk } from "next/font/google";
 
 import { Header } from "@/components/interactive";
 import { Footer } from "@/components/sections";
+import { Preloader } from "@/components/preloader";
 
 import { site } from "@/lib/site";
 
@@ -33,6 +34,14 @@ export const metadata: Metadata = {
     description: site.description,
     type: "website",
     siteName: "AGENDADO",
+    images: [
+      {
+        url: "/logo.jpeg",
+        width: 1024,
+        height: 1024,
+        alt: "AGENDADO — Digital Growth & Automation Studio",
+      },
+    ],
   },
   robots: {
     index: Boolean(site.url),
@@ -51,6 +60,21 @@ export default function RootLayout({
       className={`${manrope.variable} ${space.variable}`}
     >
       <body id="top">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "ProfessionalService",
+              name: site.name,
+              description: site.description,
+              email: site.email,
+              ...(site.url ? { url: site.url } : {}),
+            }),
+          }}
+        />
+        <Preloader />
+
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>

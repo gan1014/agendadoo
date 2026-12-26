@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -30,11 +31,23 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      initial={reduced ? false : { opacity: 0.01, y: 25 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={
+        reduced
+          ? false
+          : {
+              opacity: 0.01,
+              y: 28,
+              clipPath: "inset(0 0 18% 0)",
+            }
+      }
+      whileInView={{
+        opacity: 1,
+        y: 0,
+        clipPath: "inset(0 0 0% 0)",
+      }}
       viewport={{ once: true, amount: 0.08 }}
       transition={{
-        duration: 0.55,
+        duration: 0.65,
         ease: [0.22, 1, 0.36, 1],
       }}
     >
@@ -46,15 +59,15 @@ export function Reveal({
 export function Logo() {
   return (
     <Link href="/" className="logo" aria-label="AGENDADO home">
-      <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
-        <path
-          d="M2 28L16 4L30 28H23L16 16L9 28H2Z"
-          fill="#DCFE50"
-        />
-        <circle cx="16" cy="26" r="3" fill="#DCFE50" />
-      </svg>
-
-      AGENDADO
+      <Image
+        src="/logo.jpeg"
+        alt="AGENDADO — Digital Growth & Automation Studio"
+        width={34}
+        height={34}
+        className="logo-img"
+        priority
+      />
+      <span>AGENDADO</span>
     </Link>
   );
 }
@@ -93,7 +106,10 @@ export function Header() {
               pathname.startsWith(item.href) ? "page" : undefined
             }
           >
-            {item.label}
+            <span className="nav-roll">
+              <span>{item.label}</span>
+              <span aria-hidden="true">{item.label}</span>
+            </span>
           </Link>
         ))}
       </nav>

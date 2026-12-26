@@ -13,6 +13,7 @@ import {
 import { getProjects } from "@/lib/projects";
 
 import {
+  AdditionalChargesPolicy,
   CTA,
   ClosingCTA,
   ProcessSection,
@@ -21,7 +22,7 @@ import {
 
 import { ServiceArtwork } from "@/components/artwork";
 import { Portfolio } from "@/components/portfolio";
-import { EnquiryForm } from "@/components/enquiry-form";
+import { BookingFlow } from "@/components/booking-flow";
 
 type Props = {
   params: Promise<{ slug: string[] }>;
@@ -32,7 +33,7 @@ const pages: Record<string, { title: string; description: string }> = {
   services: {
     title: "Services",
     description:
-      "Explore website development, AI automation, social media management and digital marketing.",
+      "Explore website development, social media management, AI automation and portfolio websites.",
   },
   work: {
     title: "Our Work",
@@ -172,10 +173,10 @@ export default async function Page({ params, searchParams }: Props) {
           </div>
         </Intro>
 
-        <section className="section service-detail-grid">
+          <section className="section service-detail-grid">
           <div>
-            <span className="eyebrow">WHAT WE CAN DELIVER</span>
-            <h2>{service.title}</h2>
+            <span className="eyebrow">{service.priceLabel}</span>
+            <h2>{service.title} — What&apos;s Included</h2>
 
             <ul className="deliverables">
               {service.items.map((item) => (
@@ -185,6 +186,12 @@ export default async function Page({ params, searchParams }: Props) {
                 </li>
               ))}
             </ul>
+
+            {"note" in service && service.note && (
+              <p className="service-package-note">{service.note}</p>
+            )}
+
+            <AdditionalChargesPolicy compact />
           </div>
 
           <div className="detail-art">
@@ -268,6 +275,9 @@ export default async function Page({ params, searchParams }: Props) {
 
           <section className="section">
             <ServiceCards />
+            <div style={{ marginTop: "2.5rem" }}>
+              <AdditionalChargesPolicy />
+            </div>
           </section>
 
           <ClosingCTA />
@@ -348,47 +358,46 @@ export default async function Page({ params, searchParams }: Props) {
       return (
         <main>
           <Intro
-            label="PRICING & PROJECT ESTIMATES"
-            title="Pay for what you need."
-            description="Every estimate starts with your goals, the work involved and the support you need."
+            label="PRICING & PACKAGES (INR)"
+            title="Transparent starting prices."
+            description="Select any package below to customize your scope and get an instant estimated starting quotation in INR."
           />
 
-          <section className="section price-grid">
-            {[
-              {
-                title: "Single service",
-                description:
-                  "A focused project such as a landing page, website or automated workflow.",
-                service: "",
-              },
-              {
-                title: "Connected project",
-                description:
-                  "Combine website development, automation and marketing around one business goal.",
-                service: "multiple",
-              },
-              {
-                title: "Ongoing support",
-                description:
-                  "Explore recurring content creation, social media management or marketing support.",
-                service: "social-media-management",
-              },
-            ].map((item) => (
-              <article key={item.title} className="price-card">
-                <span className="eyebrow">SCOPE-BASED ESTIMATE</span>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
+          <section className="section">
+            <div className="price-grid">
+              {services.map((service) => (
+                <article key={service.id} className="price-card">
+                  <span className="eyebrow">
+                    {service.number} / {service.priceLabel}
+                  </span>
+                  <h3>{service.title}</h3>
+                  <div className="price-card-amount">{service.startingPrice}</div>
+                  <p>{service.description}</p>
 
-                <CTA
-                  label="Request estimate"
-                  href={
-                    item.service
-                      ? `/contact?service=${item.service}`
-                      : "/contact"
-                  }
-                />
-              </article>
-            ))}
+                  <ul className="price-card-inclusions">
+                    {service.items.map((item) => (
+                      <li key={item}>
+                        <Check size={16} />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {"note" in service && service.note && (
+                    <p className="price-card-note">{service.note}</p>
+                  )}
+
+                  <CTA
+                    label="Book & customize"
+                    href={`/contact?service=${service.id}`}
+                  />
+                </article>
+              ))}
+            </div>
+
+            <div style={{ marginTop: "2.5rem" }}>
+              <AdditionalChargesPolicy />
+            </div>
           </section>
 
           <ClosingCTA />
@@ -412,40 +421,34 @@ export default async function Page({ params, searchParams }: Props) {
       return (
         <main>
           <Intro
-            label="START A CONVERSATION"
-            title="Tell us about your project."
-            description="Share what you need, what isn't working and where you want your business to go."
-          />
+            label="BUILD YOUR PROJECT"
+            title="Select & book your services."
+            description="Choose the services you need, customize the scope, and confirm your estimated quotation in minutes."
+          >
+            {(whatsapp || site.email) && (
+              <div className="actions">
+                {whatsapp && (
+                  <a
+                    className="text-link"
+                    href={whatsapp}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Chat on WhatsApp <ArrowUpRight />
+                  </a>
+                )}
 
-          <section className="section contact-grid">
-            <div>
-              <span className="eyebrow">GET IN TOUCH</span>
-              <h2>Let&apos;s talk.</h2>
+                {site.email && (
+                  <a className="text-link" href={`mailto:${site.email}`}>
+                    {site.email} <ArrowUpRight />
+                  </a>
+                )}
+              </div>
+            )}
+          </Intro>
 
-              <p>
-                Not sure which service you need? Tell us about the
-                problem instead.
-              </p>
-
-              {whatsapp && (
-                <a
-                  className="text-link"
-                  href={whatsapp}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Chat on WhatsApp <ArrowUpRight />
-                </a>
-              )}
-
-              {site.email && (
-                <p>
-                  <a href={`mailto:${site.email}`}>{site.email}</a>
-                </p>
-              )}
-            </div>
-
-            <EnquiryForm
+          <section className="section booking-section">
+            <BookingFlow
               initialService={selected}
               configured={configured}
             />
