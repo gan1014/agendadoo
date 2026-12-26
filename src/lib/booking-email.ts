@@ -409,7 +409,8 @@ export async function sendBookingEmails(
 }> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const from = process.env.RESEND_FROM?.trim();
-  const adminTo = process.env.LEAD_NOTIFICATION_EMAIL?.trim();
+  const adminTo =
+    process.env.LEAD_NOTIFICATION_EMAIL?.trim() || "madebyagendado@gmail.com";
   const contactReplyTo =
     process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() ||
     "madebyagendado@gmail.com";
@@ -493,10 +494,10 @@ export async function sendBookingEmails(
   } catch (err) {
     emailStatus = "failed";
     emailError = err instanceof Error ? err.message : "Unknown email error";
-    console.error("Resend customer email threw:", err);
+    console.error("Resend customer email threw:", emailError);
   }
 
-  // 2. Separate Admin Notification Email
+  // 2. Separate Admin Notification Email (runs independently even if customer email failed)
   if (options.sendAdmin && adminTo) {
     try {
       const adminSend = await resend.emails.send({
@@ -517,7 +518,9 @@ export async function sendBookingEmails(
         );
       }
     } catch (err) {
-      console.error("Resend admin notification threw:", err);
+      const adminErrMsg =
+        err instanceof Error ? err.message : "Unknown email error";
+      console.error("Resend admin notification threw:", adminErrMsg);
     }
   }
 

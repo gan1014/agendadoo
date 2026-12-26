@@ -109,6 +109,14 @@ export async function generateMetadata({
     openGraph: {
       title: `${page.title} | AGENDADO`,
       description: page.description,
+      images: [
+        {
+          url: "/logo.jpeg",
+          width: 1024,
+          height: 1024,
+          alt: "AGENDADO — Digital Growth & Automation Studio",
+        },
+      ],
     },
   };
 }

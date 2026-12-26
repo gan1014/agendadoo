@@ -208,8 +208,10 @@ svg {
 .preloader-logo-img {
   width: 46px;
   height: 46px;
+  aspect-ratio: 1 / 1;
   border-radius: 10px;
   object-fit: cover;
+  background: var(--dark);
   flex: none;
   border: 1px solid rgb(26 26 26 / 25%);
 }
@@ -3567,8 +3569,10 @@ a[href^="mailto:"] {
 .logo-img {
   width: 34px;
   height: 34px;
+  aspect-ratio: 1 / 1;
   border-radius: 8px;
   object-fit: cover;
+  background: var(--dark);
   flex: none;
   border: 1px solid rgb(220 254 80 / 35%);
 }
@@ -3576,8 +3580,10 @@ a[href^="mailto:"] {
 .receipt-logo-img {
   width: 48px;
   height: 48px;
+  aspect-ratio: 1 / 1;
   border-radius: 12px;
   object-fit: cover;
+  background: var(--dark);
   flex: none;
   border: 1px solid rgb(220 254 80 / 45%);
 }

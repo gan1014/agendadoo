@@ -43,6 +43,12 @@ export const metadata: Metadata = {
       },
     ],
   },
+  twitter: {
+    card: "summary",
+    title: "AGENDADO — Digital Growth & Automation Studio",
+    description: site.description,
+    images: ["/logo.jpeg"],
+  },
   robots: {
     index: Boolean(site.url),
     follow: true,
