@@ -50,9 +50,9 @@ export async function POST(request: NextRequest) {
       console.error("PDF generation failed during email retry:", err);
     }
 
-    // Retry customer email only (do not spam admin on customer retry)
+    // Retry admin notification email
     const { emailStatus, emailError } = await sendBookingEmails(pdfData, pdfBytes, {
-      sendAdmin: false,
+      sendAdmin: true,
     });
 
     if (supabase && body.leadId) {

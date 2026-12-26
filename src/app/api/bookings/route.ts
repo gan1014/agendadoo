@@ -173,7 +173,14 @@ export async function POST(request: NextRequest) {
         );
       }
 
-      if (requestOrigin !== expectedOrigin) {
+      const isDevLocalhost =
+        process.env.NODE_ENV === "development" &&
+        Boolean(
+          requestOrigin &&
+            /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(requestOrigin)
+        );
+
+      if (requestOrigin !== expectedOrigin && !isDevLocalhost) {
         return NextResponse.json(
           { error: "Invalid origin." },
           { status: 403 }

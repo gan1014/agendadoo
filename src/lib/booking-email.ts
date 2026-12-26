@@ -406,22 +406,29 @@ export async function sendBookingEmails(
 ): Promise<{
   emailStatus: EmailDeliveryStatus;
   emailError?: string;
+  resendEmailId?: string;
+  recipient?: string;
 }> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const from = process.env.RESEND_FROM?.trim();
   const adminTo =
-    process.env.LEAD_NOTIFICATION_EMAIL?.trim() || "madebyagendado@gmail.com";
-  const contactReplyTo =
-    process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() ||
-    "madebyagendado@gmail.com";
+    process.env.LEAD_NOTIFICATION_EMAIL?.trim() ||
+    "10ganeshganesh0483@gmail.com";
 
-  if (!apiKey || !from) {
+  if (!apiKey || !from || !adminTo) {
     console.warn(
-      "Email delivery skipped: RESEND_API_KEY or RESEND_FROM is not configured."
+      "Admin email delivery skipped: RESEND_API_KEY, RESEND_FROM, or LEAD_NOTIFICATION_EMAIL is not configured."
     );
     return {
       emailStatus: "not_configured",
       emailError: "Email service is not configured.",
+    };
+  }
+
+  if (options.sendAdmin === false) {
+    return {
+      emailStatus: "not_configured",
+      emailError: "Customer emails are disabled; admin notification skipped.",
     };
   }
 
@@ -465,64 +472,45 @@ export async function sendBookingEmails(
     });
   }
 
+  // Customer confirmation emails are intentionally skipped.
+  // Send admin notification email only.
   let emailStatus: EmailDeliveryStatus = "failed";
   let emailError: string | undefined;
+  let resendEmailId: string | undefined;
 
-  // 1. Separate Customer Thank-You Email
   try {
-    const customerSend = await resend.emails.send({
+    const adminSend = await resend.emails.send({
       from,
-      to: data.customer.email,
-      ...(contactReplyTo ? { replyTo: contactReplyTo } : {}),
-      subject: "Thank You! We've Received Your Booking – AGENDADO",
-      html: buildCustomerEmailHtml(data, logoSrc),
-      text: buildCustomerEmailText(data),
+      to: adminTo,
+      replyTo: data.customer.email,
+      subject: `New AGENDADO Booking ${data.bookingReference} — ${formatPrice(data.estimatedTotal)}`,
+      html: buildAdminEmailHtml(data, logoSrc),
+      text: buildAdminEmailText(data),
       attachments,
     });
 
-    if (customerSend.error) {
+    if (adminSend.error) {
       emailStatus = "failed";
-      emailError = customerSend.error.message;
+      emailError = adminSend.error.message;
       console.error(
-        "Resend customer email failed:",
-        customerSend.error.name,
-        customerSend.error.message
+        "Resend admin notification failed:",
+        adminSend.error.name,
+        adminSend.error.message
       );
     } else {
       emailStatus = "accepted";
+      resendEmailId = adminSend.data?.id;
     }
   } catch (err) {
     emailStatus = "failed";
     emailError = err instanceof Error ? err.message : "Unknown email error";
-    console.error("Resend customer email threw:", emailError);
+    console.error("Resend admin notification threw:", emailError);
   }
 
-  // 2. Separate Admin Notification Email (runs independently even if customer email failed)
-  if (options.sendAdmin && adminTo) {
-    try {
-      const adminSend = await resend.emails.send({
-        from,
-        to: adminTo,
-        replyTo: data.customer.email,
-        subject: `New AGENDADO Booking ${data.bookingReference} — ${formatPrice(data.estimatedTotal)}`,
-        html: buildAdminEmailHtml(data, logoSrc),
-        text: buildAdminEmailText(data),
-        attachments,
-      });
-
-      if (adminSend.error) {
-        console.error(
-          "Resend admin notification failed:",
-          adminSend.error.name,
-          adminSend.error.message
-        );
-      }
-    } catch (err) {
-      const adminErrMsg =
-        err instanceof Error ? err.message : "Unknown email error";
-      console.error("Resend admin notification threw:", adminErrMsg);
-    }
-  }
-
-  return { emailStatus, emailError };
+  return {
+    emailStatus,
+    emailError,
+    resendEmailId,
+    recipient: adminTo,
+  };
 }

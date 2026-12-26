@@ -1700,16 +1700,14 @@ export function BookingFlow({
                 {successData.emailStatus === "sent" ||
                 successData.emailStatus === "accepted" ? (
                   <span>
-                    Your quotation email was accepted for delivery to{" "}
-                    <strong>{successData.customerEmail}</strong>. Please check
-                    your inbox (and spam folder).
+                    Your booking has been saved and AGENDADO has been notified.
+                    Please download your PDF quotation below.
                   </span>
                 ) : (
                   <div className="receipt-email-fallback-body">
                     <span>
-                      Your booking is saved! We could not send the confirmation
-                      email to <strong>{successData.customerEmail}</strong> right
-                      now. Please download your PDF quotation below.
+                      Your booking is saved! Please download your PDF quotation
+                      below.
                     </span>
                     {successData.emailStatus === "failed" && (
                       <button
@@ -1719,8 +1717,8 @@ export function BookingFlow({
                         disabled={retryingEmail}
                       >
                         {retryingEmail
-                          ? "Retrying email…"
-                          : "Retry sending email"}
+                          ? "Retrying notification…"
+                          : "Retry notification"}
                       </button>
                     )}
                     {retryEmailMessage && (
