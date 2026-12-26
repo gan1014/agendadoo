@@ -111,14 +111,46 @@ export function buildCustomerEmailHtml(
 
                 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;margin:16px 0;">
                   ${rows}
+                  ${
+                    data.additionalAmount && data.additionalAmount > 0
+                      ? `<tr>
+                    <td style="padding:10px 0 4px;font-size:13.5px;color:#52525b;">
+                      Service Estimate (${CURRENCY})
+                    </td>
+                    <td style="padding:10px 0 4px;text-align:right;font-weight:700;font-size:14px;color:#1a1a1a;white-space:nowrap;">
+                      ${escapeHtml(formatPrice(data.serviceEstimateTotal ?? data.estimatedTotal - data.additionalAmount))}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="padding:4px 0;font-size:13.5px;color:#4a172c;">
+                      Customer Additional Amount (Optional)
+                    </td>
+                    <td style="padding:4px 0;text-align:right;font-weight:700;font-size:14px;color:#4a172c;white-space:nowrap;">
+                      +${escapeHtml(formatPrice(data.additionalAmount))}
+                    </td>
+                  </tr>`
+                      : ""
+                  }
                   <tr>
                     <td style="padding:16px 0 4px;font-weight:700;font-size:15px;">
-                      Estimated Starting Total (${CURRENCY})
+                      ${data.additionalAmount && data.additionalAmount > 0 ? `Updated Estimated Total (${CURRENCY})` : `Estimated Starting Total (${CURRENCY})`}
                     </td>
                     <td style="padding:16px 0 4px;text-align:right;font-weight:800;font-size:19px;color:#1a1a1a;white-space:nowrap;">
                       ${escapeHtml(formatPrice(data.estimatedTotal))}
                     </td>
                   </tr>
+                  ${
+                    data.customer.clientBudget
+                      ? `<tr>
+                    <td style="padding:6px 0 4px;font-size:13px;color:#52525b;">
+                      Your Expected Budget (Target)
+                    </td>
+                    <td style="padding:6px 0 4px;text-align:right;font-weight:700;font-size:14px;color:#4a172c;white-space:nowrap;">
+                      ${escapeHtml(data.customer.clientBudget)}
+                    </td>
+                  </tr>`
+                      : ""
+                  }
                 </table>
 
                 <p style="margin:14px 0;font-size:14px;line-height:1.6;color:#1a1a1a;">
@@ -210,8 +242,17 @@ export function buildAdminEmailText(data: QuotationPdfData): string {
     `Business: ${data.customer.business || "Not supplied"}`,
     `Email: ${data.customer.email}`,
     `WhatsApp: ${data.customer.whatsapp}`,
+    ...(data.customer.clientBudget
+      ? [`Client Expected Budget: ${data.customer.clientBudget}`]
+      : []),
+    ...(data.additionalAmount && data.additionalAmount > 0
+      ? [
+          `Service Estimate: ${formatPrice(data.serviceEstimateTotal ?? data.estimatedTotal - data.additionalAmount)} (${CURRENCY})`,
+          `Customer Additional Amount: +${formatPrice(data.additionalAmount)} (${CURRENCY})`,
+        ]
+      : []),
     "",
-    `ESTIMATED STARTING TOTAL: ${formatPrice(data.estimatedTotal)} (${CURRENCY})`,
+    `${data.additionalAmount && data.additionalAmount > 0 ? "UPDATED ESTIMATED TOTAL" : "ESTIMATED STARTING TOTAL"}: ${formatPrice(data.estimatedTotal)} (${CURRENCY})`,
     "",
     "SELECTED SERVICES",
   ];
@@ -318,11 +359,28 @@ export function buildAdminEmailHtml(
                   <strong>Business:</strong> ${escapeHtml(data.customer.business || "Not supplied")}<br/>
                   <strong>Email:</strong> <a href="mailto:${escapeHtml(data.customer.email)}" style="color:#1a1a1a;">${escapeHtml(data.customer.email)}</a><br/>
                   <strong>WhatsApp:</strong> ${escapeHtml(data.customer.whatsapp)}
+                  ${
+                    data.customer.clientBudget
+                      ? `<br/><strong>Client Expected Budget:</strong> <span style="color:#4a172c;font-weight:700;">${escapeHtml(data.customer.clientBudget)}</span>`
+                      : ""
+                  }
                 </div>
                 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">
                   ${serviceRows}
+                  ${
+                    data.additionalAmount && data.additionalAmount > 0
+                      ? `<tr>
+                    <td style="padding:10px 0 4px;font-size:13px;color:#52525b;">Service Estimate (${CURRENCY})</td>
+                    <td style="padding:10px 0 4px;text-align:right;font-weight:700;font-size:14px;">${escapeHtml(formatPrice(data.serviceEstimateTotal ?? data.estimatedTotal - data.additionalAmount))}</td>
+                  </tr>
                   <tr>
-                    <td style="padding:14px 0 4px;font-weight:700;font-size:15px;">Estimated Starting Total (${CURRENCY})</td>
+                    <td style="padding:4px 0;font-size:13px;color:#4a172c;">Customer Additional Amount</td>
+                    <td style="padding:4px 0;text-align:right;font-weight:700;font-size:14px;color:#4a172c;">+${escapeHtml(formatPrice(data.additionalAmount))}</td>
+                  </tr>`
+                      : ""
+                  }
+                  <tr>
+                    <td style="padding:14px 0 4px;font-weight:700;font-size:15px;">${data.additionalAmount && data.additionalAmount > 0 ? `Updated Estimated Total (${CURRENCY})` : `Estimated Starting Total (${CURRENCY})`}</td>
                     <td style="padding:14px 0 4px;text-align:right;font-weight:800;font-size:18px;">${escapeHtml(formatPrice(data.estimatedTotal))}</td>
                   </tr>
                 </table>

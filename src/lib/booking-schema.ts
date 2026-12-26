@@ -116,6 +116,13 @@ export const bookingCustomerSchema = z.object({
     .string()
     .transform((v) => sanitizeText(v, true))
     .pipe(z.string().max(2500)),
+
+  clientBudget: z
+    .string()
+    .optional()
+    .default("")
+    .transform((v) => sanitizeText(v))
+    .pipe(z.string().max(80)),
 });
 
 export const bookingPayloadSchema = z
@@ -125,6 +132,13 @@ export const bookingPayloadSchema = z
       .min(1, "Select at least one service.")
       .max(4, "Maximum of 4 services per booking."),
     customer: bookingCustomerSchema,
+    additionalAmount: z
+      .number({ message: "Additional amount must be a whole number in INR." })
+      .int("Additional amount must be a whole number in INR.")
+      .min(0, "Additional amount cannot be negative.")
+      .max(10000000, "Additional amount cannot exceed ₹1,00,00,000.")
+      .optional()
+      .default(0),
     website: z.string().max(0),
   })
   .superRefine((val, ctx) => {

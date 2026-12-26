@@ -52,12 +52,22 @@ function generateBookingReference(): string {
 function buildLeadDescription(
   bookingReference: string,
   lines: CalculatedServiceLine[],
-  estimatedTotal: number,
-  additionalNotes: string
+  serviceEstimateTotal: number,
+  additionalAmount: number,
+  updatedTotal: number,
+  additionalNotes: string,
+  clientBudget?: string
 ): string {
   const sections: string[] = [
     `Booking Reference: ${bookingReference}`,
-    `Estimated Total: ${formatPrice(estimatedTotal)} ${CURRENCY}`,
+    `Service Estimate: ${formatPrice(serviceEstimateTotal)} ${CURRENCY}`,
+    ...(additionalAmount > 0
+      ? [
+          `Customer Additional Amount: +${formatPrice(additionalAmount)} ${CURRENCY}`,
+          `Updated Estimated Total: ${formatPrice(updatedTotal)} ${CURRENCY}`,
+        ]
+      : [`Estimated Starting Total: ${formatPrice(updatedTotal)} ${CURRENCY}`]),
+    ...(clientBudget ? [`Client Expected Budget: ${clientBudget}`] : []),
     "",
     "Selected Services:",
   ];
@@ -101,6 +111,8 @@ async function storeLocalBooking(record: {
   budget: string;
   description: string;
   estimatedTotal: number;
+  serviceEstimateTotal: number;
+  additionalAmount: number;
   lines: CalculatedServiceLine[];
   emailStatus: string;
   createdAtIso: string;
@@ -130,6 +142,8 @@ async function storeLocalBooking(record: {
     budget: record.budget,
     description: record.description,
     estimated_total: record.estimatedTotal,
+    service_estimate_total: record.serviceEstimateTotal,
+    additional_amount: record.additionalAmount,
     currency: CURRENCY,
     booking_details: record.lines,
     email_status: record.emailStatus,
@@ -325,12 +339,25 @@ export async function POST(request: NextRequest) {
     const createdAtIso = new Date().toISOString();
     const serviceColumn =
       estimate.lines.length === 1 ? estimate.lines[0].serviceId : "multiple";
-    const budgetColumn = `Est. ${formatPrice(estimate.estimatedTotal)} (${bookingReference})`;
+    const serviceEstimateTotal = estimate.estimatedTotal;
+    const additionalAmount = payload.additionalAmount ?? 0;
+    const updatedEstimatedTotal = serviceEstimateTotal + additionalAmount;
+    const clientBudget = payload.customer.clientBudget || "";
+    const budgetColumn = (
+      additionalAmount > 0
+        ? `Est. ${formatPrice(updatedEstimatedTotal)} (Svc ${formatPrice(serviceEstimateTotal)} + Addl ${formatPrice(additionalAmount)})${clientBudget ? ` | Target ${clientBudget}` : ""} (${bookingReference})`
+        : clientBudget
+          ? `Est. ${formatPrice(updatedEstimatedTotal)} | Budget: ${clientBudget} (${bookingReference})`
+          : `Est. ${formatPrice(updatedEstimatedTotal)} (${bookingReference})`
+    ).slice(0, 160);
     const descriptionColumn = buildLeadDescription(
       bookingReference,
       estimate.lines,
-      estimate.estimatedTotal,
-      payload.customer.additionalNotes
+      serviceEstimateTotal,
+      additionalAmount,
+      updatedEstimatedTotal,
+      payload.customer.additionalNotes,
+      clientBudget || undefined
     );
 
     const pdfData: QuotationPdfData = {
@@ -342,9 +369,12 @@ export async function POST(request: NextRequest) {
         email: payload.customer.email,
         whatsapp: payload.customer.whatsapp,
         additionalNotes: payload.customer.additionalNotes || undefined,
+        clientBudget: clientBudget || undefined,
       },
       lines: estimate.lines,
-      estimatedTotal: estimate.estimatedTotal,
+      estimatedTotal: updatedEstimatedTotal,
+      serviceEstimateTotal,
+      additionalAmount,
     };
 
     /* Generate PDF first so we can attach it to email and sign download token */
@@ -404,7 +434,7 @@ export async function POST(request: NextRequest) {
           description: descriptionColumn,
           booking_reference: bookingReference,
           booking_details: estimate.lines,
-          estimated_total: estimate.estimatedTotal,
+          estimated_total: updatedEstimatedTotal,
           currency: CURRENCY,
           email_status: "pending",
         })
@@ -448,7 +478,9 @@ export async function POST(request: NextRequest) {
         service: serviceColumn,
         budget: budgetColumn,
         description: descriptionColumn,
-        estimatedTotal: estimate.estimatedTotal,
+        estimatedTotal: updatedEstimatedTotal,
+        serviceEstimateTotal,
+        additionalAmount,
         lines: estimate.lines,
         emailStatus: "pending",
         createdAtIso,
@@ -474,7 +506,9 @@ export async function POST(request: NextRequest) {
         id: insertedId,
         bookingReference,
         createdAt: createdAtIso,
-        estimatedTotal: estimate.estimatedTotal,
+        estimatedTotal: updatedEstimatedTotal,
+        serviceEstimateTotal,
+        additionalAmount,
         currency: CURRENCY,
         lines: estimate.lines,
         emailStatus,

@@ -29,12 +29,18 @@ export interface ServiceQuantityConfig {
   pricePerExtraUnit: number;
 }
 
+export interface ServiceCustomQuoteOption {
+  id: string;
+  label: string;
+}
+
 export interface ServiceCatalogItem {
   id: ServiceId;
   number: string;
   artIndex: number;
   title: string;
   short: string;
+  tagline: string;
   description: string;
   startingPrice: number;
   priceSuffix?: string;
@@ -44,6 +50,7 @@ export interface ServiceCatalogItem {
   packages: ServicePackageOption[];
   quantityConfig: ServiceQuantityConfig;
   features: ServiceFeatureOption[];
+  customQuoteOptions: ServiceCustomQuoteOption[];
   timelines: string[];
   placeholders: {
     description: string;
@@ -103,6 +110,7 @@ export const SERVICE_CATALOG: ServiceCatalogItem[] = [
     artIndex: 0,
     title: "Website Development",
     short: "Websites",
+    tagline: "Responsive 3-page business website with contact form & WhatsApp.",
     description:
       "Basic responsive website up to 3 pages with contact form, WhatsApp integration and basic SEO setup.",
     startingPrice: 1999,
@@ -153,6 +161,11 @@ export const SERVICE_CATALOG: ServiceCatalogItem[] = [
       { id: "conversion-copy", label: "Conversion copywriting", priceDelta: 999 },
       { id: "multilingual", label: "Multilingual support", priceDelta: 999 },
     ],
+    customQuoteOptions: [
+      { id: "ecommerce-store", label: "E-commerce requirements" },
+      { id: "custom-design", label: "Custom design requirements" },
+      { id: "extra-integrations", label: "Extra features / third-party APIs" },
+    ],
     timelines: ["1–2 weeks", "2–4 weeks", "4+ weeks (Flexible)"],
     placeholders: {
       description:
@@ -167,6 +180,7 @@ export const SERVICE_CATALOG: ServiceCatalogItem[] = [
     artIndex: 2,
     title: "Social Media Management",
     short: "Social Media",
+    tagline: "4 creative posts/month with captions, hashtags & engagement.",
     description:
       "4 creative posts per month with basic captions, hashtags, monthly content planning and engagement monitoring.",
     startingPrice: 1499,
@@ -218,6 +232,10 @@ export const SERVICE_CATALOG: ServiceCatalogItem[] = [
       { id: "short-form-reels", label: "Short-form reels editing", priceDelta: 1499 },
       { id: "paid-ads-setup", label: "Paid ads campaign setup", priceDelta: 1499 },
     ],
+    customQuoteOptions: [
+      { id: "paid-ads-mgmt", label: "Paid advertising assistance" },
+      { id: "custom-content", label: "Additional content requirements" },
+    ],
     timelines: ["Start this week", "Within 2 weeks", "Next month"],
     placeholders: {
       description:
@@ -232,6 +250,7 @@ export const SERVICE_CATALOG: ServiceCatalogItem[] = [
     artIndex: 1,
     title: "AI & Business Automation",
     short: "Automation",
+    tagline: "Automated enquiry workflow with integrations & instant alerts.",
     description:
       "One basic business automation workflow with form/enquiry automation, integration, notifications and setup.",
     startingPrice: 1999,
@@ -281,6 +300,10 @@ export const SERVICE_CATALOG: ServiceCatalogItem[] = [
       { id: "calendar-booking", label: "Calendar & appointment booking", priceDelta: 899 },
       { id: "whatsapp-api", label: "WhatsApp Business API setup", priceDelta: 1299 },
     ],
+    customQuoteOptions: [
+      { id: "third-party-integrations", label: "Third-party integrations" },
+      { id: "custom-automation", label: "Custom automation requirements" },
+    ],
     timelines: ["1–2 weeks", "2–4 weeks", "4+ weeks (Flexible)"],
     placeholders: {
       description:
@@ -295,6 +318,7 @@ export const SERVICE_CATALOG: ServiceCatalogItem[] = [
     artIndex: 3,
     title: "Portfolio Website",
     short: "Portfolio",
+    tagline: "Single-page personal portfolio with About, Skills & Projects.",
     description:
       "Single-page personal portfolio website with About, Skills, Projects and Contact sections on a mobile-friendly layout.",
     startingPrice: 699,
@@ -345,6 +369,11 @@ export const SERVICE_CATALOG: ServiceCatalogItem[] = [
       { id: "contact-form-alert", label: "Contact form with email alerts", priceDelta: 299 },
       { id: "custom-domain-help", label: "Custom domain connection setup", priceDelta: 299 },
       { id: "theme-toggle", label: "Dark / light theme toggle", priceDelta: 249 },
+    ],
+    customQuoteOptions: [
+      { id: "extra-sections", label: "Additional custom sections" },
+      { id: "custom-features", label: "Custom features" },
+      { id: "portfolio-integrations", label: "Additional integrations" },
     ],
     timelines: ["3–5 days", "1–2 weeks", "2+ weeks (Flexible)"],
     placeholders: {

@@ -23,9 +23,12 @@ export interface QuotationPdfData {
     email: string;
     whatsapp: string;
     additionalNotes?: string;
+    clientBudget?: string;
   };
   lines: CalculatedServiceLine[];
   estimatedTotal: number;
+  serviceEstimateTotal?: number;
+  additionalAmount?: number;
 }
 
 function getSigningSecret(): string {
@@ -244,7 +247,9 @@ export async function generateQuotationPdf(
   y -= headerH + 20;
 
   // Customer Information Box
-  const custBoxH = data.customer.business ? 92 : 76;
+  const hasBusiness = Boolean(data.customer.business);
+  const hasBudget = Boolean(data.customer.clientBudget);
+  const custBoxH = 76 + (hasBusiness ? 15 : 0) + (hasBudget ? 15 : 0);
   page.drawRectangle({
     x: margin,
     y: y - custBoxH,
@@ -295,6 +300,20 @@ export async function generateQuotationPdf(
       color: muted,
     }
   );
+
+  if (data.customer.clientBudget) {
+    infoY -= 15;
+    page.drawText(
+      toPdfSafeText(`Client Expected Budget: ${data.customer.clientBudget} (Target)`),
+      {
+        x: margin + 16,
+        y: infoY,
+        size: 9.5,
+        font: fontBold,
+        color: wine,
+      }
+    );
+  }
 
   y -= custBoxH + 20;
 
@@ -446,8 +465,34 @@ export async function generateQuotationPdf(
     y -= 12;
   }
 
+  const additionalAmount =
+    typeof data.additionalAmount === "number" && data.additionalAmount > 0
+      ? data.additionalAmount
+      : 0;
+  const serviceEstimateTotal =
+    typeof data.serviceEstimateTotal === "number"
+      ? data.serviceEstimateTotal
+      : Math.max(0, data.estimatedTotal - additionalAmount);
+
   // Estimated Total Box
-  ensureSpace(160);
+  ensureSpace(additionalAmount > 0 ? 200 : 165);
+
+  if (additionalAmount > 0) {
+    page.drawText(
+      toPdfSafeText(
+        `Service Estimate: ${formatPdfInr(serviceEstimateTotal)}   +   Customer Additional Amount: ${formatPdfInr(additionalAmount)}`
+      ),
+      {
+        x: margin + 4,
+        y,
+        size: 9.5,
+        font: fontBold,
+        color: wine,
+      }
+    );
+    y -= 16;
+  }
+
   const totalBoxH = 58;
   page.drawRectangle({
     x: margin,
@@ -457,21 +502,33 @@ export async function generateQuotationPdf(
     color: dark,
   });
 
-  page.drawText("ESTIMATED STARTING TOTAL (INR)", {
-    x: margin + 18,
-    y: y - 24,
-    size: 10,
-    font: fontBold,
-    color: lime,
-  });
+  page.drawText(
+    additionalAmount > 0
+      ? "UPDATED ESTIMATED TOTAL (INR)"
+      : "ESTIMATED STARTING TOTAL (INR)",
+    {
+      x: margin + 18,
+      y: y - 24,
+      size: 10,
+      font: fontBold,
+      color: lime,
+    }
+  );
 
-  page.drawText(toPdfSafeText(ESTIMATE_CONFIRMATION_NOTE.slice(0, 74) + "..."), {
-    x: margin + 18,
-    y: y - 40,
-    size: 8,
-    font: fontRegular,
-    color: paper,
-  });
+  page.drawText(
+    toPdfSafeText(
+      additionalAmount > 0
+        ? "Customer additional amount included. Final price confirmed before work."
+        : ESTIMATE_CONFIRMATION_NOTE.slice(0, 74) + "..."
+    ),
+    {
+      x: margin + 18,
+      y: y - 40,
+      size: 8,
+      font: fontRegular,
+      color: paper,
+    }
+  );
 
   const totalText = formatPdfInr(data.estimatedTotal);
   const totalW = fontBold.widthOfTextAtSize(totalText, 19);
