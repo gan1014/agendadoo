@@ -5594,3 +5594,208 @@ a[href^="mailto:"] {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ── MOBILE-FIRST POLISH (<= 640px) ──────────────────────────────────────── */
+
+html,
+body {
+  overflow-x: clip;
+}
+
+.site-frame {
+  overflow-x: clip;
+}
+
+@media (max-width: 640px) {
+  .site-frame {
+    margin: 6px auto;
+    padding: 8px;
+    width: calc(100% - 12px);
+    border-radius: 26px;
+  }
+
+  /* Scroll Bend on mobile */
+  .bend-hero-track {
+    min-height: 145vh;
+  }
+
+  .bend-sticky-hero {
+    min-height: 68vh;
+    padding: 64px 16px 36px;
+  }
+
+  .bend-sticky-hero h2 {
+    font-size: clamp(34px, 10.5vw, 48px);
+  }
+
+  .bend-padded-stage {
+    padding: 0 10px;
+    margin-top: -6vh;
+  }
+
+  .bend-padded-frame {
+    height: 340px;
+    border-radius: 20px;
+  }
+
+  .bend-bleed-frame {
+    height: 350px;
+  }
+
+  .bend-cap {
+    height: 44px;
+  }
+
+  .bend-overlay-title h3 {
+    font-size: clamp(24px, 7.2vw, 34px);
+  }
+
+  .bend-editorial {
+    padding: 54px 18px;
+  }
+
+  .bend-dark-track {
+    height: 130vh;
+  }
+
+  .bend-dark-sticky {
+    height: 72vh;
+  }
+
+  .bend-banner-section {
+    padding: 0 10px 54px;
+  }
+
+  .bend-banner-frame {
+    height: 290px;
+    border-radius: 20px;
+  }
+
+  /* Offer Zone (Showreel) on mobile */
+  .showreel-track {
+    height: 270vh;
+  }
+
+  .showreel-stage {
+    gap: 10px;
+    padding: 0 10px;
+  }
+
+  .showreel-label {
+    font-size: 20px;
+  }
+
+  .showreel-pill {
+    max-width: 94vw;
+    max-height: 78vh;
+  }
+
+  .showreel-feed {
+    gap: 14px;
+    padding: 12px;
+  }
+
+  .showreel-pkg-card {
+    min-height: 390px;
+    border-radius: 18px;
+  }
+
+  .showreel-pkg-media {
+    min-height: 150px;
+    max-height: 170px;
+  }
+
+  .showreel-pkg-body {
+    padding: 16px;
+    gap: 10px;
+  }
+
+  .showreel-pkg-head {
+    padding-bottom: 10px;
+  }
+
+  .showreel-pkg-head h3 {
+    font-size: 22px;
+  }
+
+  .showreel-pkg-list {
+    gap: 6px;
+  }
+
+  .showreel-pkg-list li {
+    font-size: 13px;
+  }
+
+  /* Pricing & Exclusive Offers on mobile */
+  .pkg-card {
+    border-radius: 22px;
+  }
+
+  .pkg-body {
+    padding: 18px;
+    gap: 14px;
+  }
+
+  .offer-card {
+    border-radius: 22px;
+  }
+
+  .offer-media {
+    min-height: 280px;
+  }
+
+  .offer-content {
+    padding: 22px 18px;
+    gap: 12px;
+  }
+
+  .offer-btn-view,
+  .offer-btn-claim,
+  .pkg-btn-details,
+  .pkg-btn-book {
+    min-height: 48px;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .pkg-btn-book {
+    justify-content: space-between;
+  }
+
+  /* Modals on mobile (prevent iOS input zoom with 16px font) */
+  .ag-modal-backdrop {
+    padding: 10px;
+    align-items: end;
+  }
+
+  .ag-modal-panel {
+    border-radius: 24px;
+    max-height: calc(100dvh - 20px);
+  }
+
+  .ag-details-body,
+  .ag-booking-modal {
+    padding: 22px 18px;
+  }
+
+  .ag-booking-form input,
+  .ag-booking-form select,
+  .ag-booking-form textarea {
+    font-size: 16px;
+  }
+
+  .ag-booking-actions .button,
+  .ag-confirmation-actions .button {
+    width: 100%;
+  }
+
+  /* Footer AGENDADO wordmark on mobile */
+  .footer-wordmark-wrap {
+    margin-top: 32px;
+  }
+
+  .footer-wordmark-svg {
+    max-height: 100px;
+  }
+}
