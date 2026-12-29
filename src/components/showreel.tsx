@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
   motion,
@@ -19,12 +19,42 @@ import { PackageModals } from "@/components/pricing-offers";
 
 export function ShowreelSection() {
   const trackRef = useRef<HTMLDivElement>(null);
+  const pillRef = useRef<HTMLDivElement>(null);
+  const feedRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
 
   const [detailItem, setDetailItem] = useState<BookableItemSummary | null>(null);
   const [bookingItem, setBookingItem] = useState<BookableItemSummary | null>(
     null
   );
+  const [maxFeedShift, setMaxFeedShift] = useState(2200);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    function measure() {
+      const mobile = window.innerWidth <= 640;
+      setIsMobile(mobile);
+
+      const pillEl = pillRef.current;
+      const feedEl = feedRef.current;
+      if (!pillEl || !feedEl) return;
+
+      const expandedHeight = mobile
+        ? Math.min(520, window.innerHeight * 0.76)
+        : Math.min(600, window.innerHeight * 0.76);
+      const shift = Math.max(0, feedEl.scrollHeight - expandedHeight);
+      setMaxFeedShift(shift);
+    }
+
+    measure();
+    const ro = new ResizeObserver(measure);
+    if (feedRef.current) ro.observe(feedRef.current);
+    window.addEventListener("resize", measure, { passive: true });
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: trackRef,
@@ -33,35 +63,39 @@ export function ShowreelSection() {
 
   const bgColor = useTransform(
     scrollYProgress,
-    [0.1, 0.25],
+    [0.1, 0.24],
     ["#fbfeeb", "#1a1a1a"]
   );
   const labelColor = useTransform(
     scrollYProgress,
-    [0.1, 0.25],
+    [0.1, 0.24],
     ["#1a1a1a", "#fbfeeb"]
   );
-  const leftX = useTransform(scrollYProgress, [0, 0.22], ["0vw", "-34vw"]);
-  const rightX = useTransform(scrollYProgress, [0, 0.22], ["0vw", "34vw"]);
-  const labelOpacity = useTransform(scrollYProgress, [0.08, 0.22], [1, 0]);
+  const leftX = useTransform(scrollYProgress, [0, 0.22], ["0vw", "-36vw"]);
+  const rightX = useTransform(scrollYProgress, [0, 0.22], ["0vw", "36vw"]);
+  const labelOpacity = useTransform(scrollYProgress, [0.08, 0.2], [1, 0]);
 
   const pillWidth = useTransform(
     scrollYProgress,
     [0, 0.22],
-    ["148px", "1060px"]
+    [isMobile ? "112px" : "148px", isMobile ? "94vw" : "1040px"]
   );
   const pillHeight = useTransform(
     scrollYProgress,
     [0, 0.22],
-    ["52px", "600px"]
+    [isMobile ? "44px" : "52px", isMobile ? "520px" : "600px"]
   );
   const pillRadius = useTransform(
     scrollYProgress,
     [0, 0.22],
-    ["999px", "28px"]
+    ["999px", "26px"]
   );
 
-  const feedY = useTransform(scrollYProgress, [0.22, 0.96], ["0%", "-83.5%"]);
+  const feedY = useTransform(
+    scrollYProgress,
+    [0.22, 0.96],
+    [0, -maxFeedShift]
+  );
   const hintOpacity = useTransform(scrollYProgress, [0, 0.14], [0.65, 0]);
 
   function openDetails(item: BookableItemSummary) {
@@ -191,6 +225,7 @@ export function ShowreelSection() {
             </motion.span>
 
             <motion.div
+              ref={pillRef}
               className="showreel-pill"
               style={{
                 width: pillWidth,
@@ -198,7 +233,11 @@ export function ShowreelSection() {
                 borderRadius: pillRadius,
               }}
             >
-              <motion.div className="showreel-feed" style={{ y: feedY }}>
+              <motion.div
+                ref={feedRef}
+                className="showreel-feed"
+                style={{ y: feedY }}
+              >
                 {PRICING_PACKAGES.map((pkg) => {
                   const bookable = packageToBookable(pkg);
 
