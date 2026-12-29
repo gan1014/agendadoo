@@ -23,6 +23,8 @@ import {
 import { ServiceArtwork } from "@/components/artwork";
 import { Portfolio } from "@/components/portfolio";
 import { BookingFlow } from "@/components/booking-flow";
+import { PricingAndOffersShowcase } from "@/components/pricing-offers";
+import { ScrollText } from "@/components/scroll-text";
 
 type Props = {
   params: Promise<{ slug: string[] }>;
@@ -184,7 +186,7 @@ export default async function Page({ params, searchParams }: Props) {
           <section className="section service-detail-grid">
           <div>
             <span className="eyebrow">{service.priceLabel}</span>
-            <h2>{service.title} — What&apos;s Included</h2>
+            <ScrollText lines={[`${service.title} —`, "What's Included"]} />
 
             <ul className="deliverables">
               {service.items.map((item) => (
@@ -319,27 +321,32 @@ export default async function Page({ params, searchParams }: Props) {
           />
 
           <section className="section content-page">
-            <h2>Good design should do something.</h2>
+            <ScrollText lines={["Good design should", "do something."]} />
 
-            <p>
-              A website should make your business easier to understand.
-              Automation should give you time back. Marketing should
-              help the right people discover what you offer.
-            </p>
+            <ScrollText
+              as="p"
+              lines={[
+                "A website should make your business easier to understand. Automation should give you time back. Marketing should help the right people discover what you offer.",
+              ]}
+            />
 
-            <h3>Who we work with</h3>
+            <ScrollText as="h3" lines={["Who we work with"]} />
 
-            <p>
-              Small businesses, startups, local brands, entrepreneurs
-              and growing service companies.
-            </p>
+            <ScrollText
+              as="p"
+              lines={[
+                "Small businesses, startups, local brands, entrepreneurs and growing service companies.",
+              ]}
+            />
 
-            <h3>What matters to us</h3>
+            <ScrollText as="h3" lines={["What matters to us"]} />
 
-            <p>
-              Clear communication, purposeful design and practical
-              digital solutions built around real business needs.
-            </p>
+            <ScrollText
+              as="p"
+              lines={[
+                "Clear communication, purposeful design and practical digital solutions built around real business needs.",
+              ]}
+            />
 
             <CTA href="/services" label="Explore our services" dark />
           </section>
@@ -367,11 +374,20 @@ export default async function Page({ params, searchParams }: Props) {
         <main>
           <Intro
             label="PRICING & PACKAGES (INR)"
-            title="Transparent starting prices."
-            description="Select any package below to customize your scope and get an instant estimated starting quotation in INR."
+            title="Monthly growth packages & exclusive offers."
+            description="Choose a monthly social media package, claim an exclusive launch offer, or request a custom project estimate."
           />
 
+          <PricingAndOffersShowcase showPricingHeader={false} />
+
           <section className="section">
+            <div className="section-heading">
+              <div>
+                <span className="eyebrow">CUSTOM PROJECT ESTIMATES</span>
+                <ScrollText lines={["Individual service", "starting prices."]} />
+              </div>
+            </div>
+
             <div className="price-grid">
               {services.map((service) => (
                 <article key={service.id} className="price-card">
@@ -475,7 +491,7 @@ export default async function Page({ params, searchParams }: Props) {
           />
 
           <section className="section content-page">
-            <h2>Information we collect</h2>
+            <ScrollText lines={["Information", "we collect"]} />
 
             <p>
               When you send an enquiry, we collect the contact and
@@ -483,7 +499,7 @@ export default async function Page({ params, searchParams }: Props) {
               your name, email, WhatsApp number and project requirements.
             </p>
 
-            <h3>How we use it</h3>
+            <ScrollText as="h3" lines={["How we use it"]} />
 
             <p>
               We use this information to respond to your enquiry,
@@ -491,7 +507,7 @@ export default async function Page({ params, searchParams }: Props) {
               services.
             </p>
 
-            <h3>Service providers</h3>
+            <ScrollText as="h3" lines={["Service providers"]} />
 
             <p>
               The website may use Vercel for hosting, Supabase for
@@ -500,7 +516,7 @@ export default async function Page({ params, searchParams }: Props) {
               own privacy terms.
             </p>
 
-            <h3>Security and retention</h3>
+            <ScrollText as="h3" lines={["Security and retention"]} />
 
             <p>
               Access to enquiry data is restricted. We retain
@@ -508,7 +524,7 @@ export default async function Page({ params, searchParams }: Props) {
               enquiries and meet applicable obligations.
             </p>
 
-            <h3>Your choices</h3>
+            <ScrollText as="h3" lines={["Your choices"]} />
 
             <p>
               You may contact us to request access, correction or

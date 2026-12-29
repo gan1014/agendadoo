@@ -4,7 +4,6 @@ import {
   ArrowUpRight,
   Layers3,
   Workflow,
-  Sparkles,
   MoveUpRight,
 } from "lucide-react";
 
@@ -26,6 +25,9 @@ import {
 } from "@/components/sections";
 
 import { Portfolio } from "@/components/portfolio";
+import { PricingAndOffersShowcase } from "@/components/pricing-offers";
+import { ShowreelSection } from "@/components/showreel";
+import { ScrollBendSection } from "@/components/scroll-bend";
 
 export default function HomePage() {
   return (
@@ -84,36 +86,7 @@ export default function HomePage() {
         <ScrollControl />
       </section>
 
-      <section className="section introduction">
-        <Reveal>
-          <span className="eyebrow">WHAT WE DO</span>
-
-          <ScrollText lines={["Less busywork.", "More business."]} />
-
-          <ScrollText
-            as="p"
-            lines={[
-              "We build websites that attract customers, automate everyday tasks and help your brand reach the right people.",
-            ]}
-          />
-
-          <CTA label="Meet Agendado" href="/about" dark />
-        </Reveal>
-
-        <div className="intro-art">
-          <div className="orbit orbit-1" />
-          <div className="orbit orbit-2" />
-          <div className="orbit orbit-3" />
-
-          <div className="intro-centre">
-            <Sparkles size={50} />
-          </div>
-
-          <span className="intro-tag tag-1">Websites</span>
-          <span className="intro-tag tag-2">Automation</span>
-          <span className="intro-tag tag-3">Social Media</span>
-        </div>
-      </section>
+      <ScrollBendSection />
 
       <section className="section services-section" id="services">
         <div className="section-heading">
@@ -130,6 +103,8 @@ export default function HomePage() {
 
         <ServiceCards />
       </section>
+
+      <ShowreelSection />
 
       <section className="section problem-section">
         <Reveal>
@@ -176,7 +151,7 @@ export default function HomePage() {
               <Workflow size={150} strokeWidth={1} />
             </div>
 
-            <h3>One connected approach.</h3>
+            <ScrollText as="h3" tone="light" lines={["One connected approach."]} />
 
             <p>
               Your website, marketing and automation should work
@@ -187,7 +162,7 @@ export default function HomePage() {
           <article>
             <span>01 / CLARITY</span>
 
-            <h3>Clear communication.</h3>
+            <ScrollText as="h3" lines={["Clear communication."]} />
 
             <p>Understand what we&apos;re building and why it matters.</p>
           </article>
@@ -195,7 +170,7 @@ export default function HomePage() {
           <article className="why-wine">
             <span>02 / DESIGN</span>
 
-            <h3>Design with purpose.</h3>
+            <ScrollText as="h3" tone="light" lines={["Design with purpose."]} />
 
             <p>Every interaction should help your customers take action.</p>
           </article>
@@ -203,7 +178,7 @@ export default function HomePage() {
           <article>
             <span>03 / FLEXIBILITY</span>
 
-            <h3>Room to grow.</h3>
+            <ScrollText as="h3" lines={["Room to grow."]} />
 
             <p>A digital foundation that can evolve with your business.</p>
           </article>
@@ -223,9 +198,12 @@ export default function HomePage() {
           <span className="eyebrow">PROJECT ENQUIRIES</span>
           <ScrollText lines={["Start with what you need."]} />
 
-          <p>
-            Choose a single service or combine several into one project.
-          </p>
+          <ScrollText
+            as="p"
+            lines={[
+              "Choose a single service or combine several into one project.",
+            ]}
+          />
         </div>
 
         <CTA
@@ -234,6 +212,8 @@ export default function HomePage() {
           dark
         />
       </section>
+
+      <PricingAndOffersShowcase showPricing={false} />
 
       <ClosingCTA />
     </main>

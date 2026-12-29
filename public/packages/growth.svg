@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#1a1a1a"/>
+  <circle cx="660" cy="390" r="180" fill="#dcfe50" fill-opacity="0.12"/>
+  <rect x="64" y="64" width="168" height="36" rx="18" fill="#dcfe50"/>
+  <text x="88" y="87" fill="#1a1a1a" font-family="system-ui, sans-serif" font-size="13" font-weight="800" letter-spacing="1.4">02 / GROWTH</text>
+  <rect x="64" y="140" width="320" height="290" rx="26" fill="#232323" stroke="#dcfe50" stroke-opacity="0.4"/>
+  <path d="M104 370 L176 312 L236 336 L336 218" stroke="#dcfe50" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="336" cy="218" r="10" fill="#dcfe50"/>
+  <rect x="416" y="140" width="150" height="135" rx="22" fill="#232323" stroke="#fbfeeb" stroke-opacity="0.16"/>
+  <rect x="586" y="140" width="150" height="135" rx="22" fill="#4a172c"/>
+  <rect x="416" y="295" width="320" height="135" rx="22" fill="#232323" stroke="#fbfeeb" stroke-opacity="0.16"/>
+  <rect x="448" y="335" width="180" height="14" rx="7" fill="#dcfe50"/>
+  <rect x="448" y="368" width="240" height="10" rx="5" fill="#fbfeeb" fill-opacity="0.28"/>
+</svg>

@@ -17,6 +17,7 @@ import {
 import { Logo, Reveal } from "@/components/interactive";
 import { ServiceArtwork } from "@/components/artwork";
 import { ScrollText } from "@/components/scroll-text";
+import { FooterFuseWordmark } from "@/components/footer-wordmark";
 
 export function CTA({
   label = "Let's build something",
@@ -133,7 +134,11 @@ export function ClosingCTA() {
 
         <ScrollText tone="light" lines={["Let's build", "what's next."]} />
 
-        <p>Tell us what you want to achieve.</p>
+        <ScrollText
+          as="p"
+          tone="light"
+          lines={["Tell us what you want to achieve."]}
+        />
 
         <div className="actions">
           <CTA label="Start a project" />
@@ -205,6 +210,8 @@ export function Footer() {
           )}
         </div>
       </div>
+
+      <FooterFuseWordmark />
 
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} AGENDADO</span>
